@@ -83,7 +83,8 @@ service cloud.firestore {
       && data.keys().hasOnly([
         'ownerId', 'habits', 'dailyNotes', 'sleepLogs',
         'activeBedtimeAt', 'completedWorkoutIds', 'workoutLogs',
-        'pausedSession', 'streakBrokenBannerDismissedForDate', 'updatedAt'
+        'pausedSession', 'streakBrokenBannerDismissedForDate', 'lightDays',
+        'ramadanMode', 'updatedAt'
       ])
       && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
       && data.habits is list && data.habits.size() <= 30
@@ -96,6 +97,8 @@ service cloud.firestore {
       && data.workoutLogs is list && data.workoutLogs.size() <= 200
       && (data.workoutLogs.size() == 0 || data.workoutLogs[0] is map)
       && (!('pausedSession' in data) || data.pausedSession == null || data.pausedSession is map)
+      && (!('lightDays' in data) || (data.lightDays is map && data.lightDays.size() <= 400))
+      && (!('ramadanMode' in data) || data.ramadanMode is map)
       && (!('streakBrokenBannerDismissedForDate' in data) || data.streakBrokenBannerDismissedForDate == null || isValidDateKey(data.streakBrokenBannerDismissedForDate))
       && data.updatedAt is timestamp;
     }
@@ -145,7 +148,8 @@ service cloud.firestore {
           && incoming().diff(existing()).affectedKeys().hasOnly([
             'habits', 'dailyNotes', 'sleepLogs', 'activeBedtimeAt',
             'completedWorkoutIds', 'workoutLogs', 'pausedSession',
-            'streakBrokenBannerDismissedForDate', 'updatedAt'
+            'streakBrokenBannerDismissedForDate', 'lightDays', 'ramadanMode',
+            'updatedAt'
           ])
           && exists(/databases/$(database)/documents/users/$(userId));
         allow delete: if isValidId(userId) && isValidId(docId) && docId == 'state' && isOwner(userId);
