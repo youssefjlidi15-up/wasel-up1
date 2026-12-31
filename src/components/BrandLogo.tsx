@@ -4,27 +4,22 @@ interface BrandLogoProps {
   className?: string;
 }
 
-/** Custom Wasel geometric mark: three ascending consistency bars anchored by a calm rising arc. */
+/** Wasel logo: a copper thread forming the Arabic letter و, with Wusayl's face inside the loop and a knot at the end of the thread. */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ className = 'h-9 w-9' }) => (
   <svg
-    viewBox="0 0 64 64"
+    viewBox="0 0 512 512"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     aria-hidden="true"
   >
-    <rect width="64" height="64" rx="16" fill="var(--accent)" />
-    {/* Subtle rising arc behind the bars symbolizing rhythm & continuity */}
-    <path
-      d="M14 40C20 26 32 19 49 18"
-      stroke="var(--accent-ink)"
-      strokeOpacity="0.35"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
-    {/* Three ascending pillars representing steady daily consistency */}
-    <rect x="16" y="34" width="7.5" height="14" rx="3.75" fill="var(--accent-ink)" fillOpacity="0.72" />
-    <rect x="28.25" y="26" width="7.5" height="22" rx="3.75" fill="var(--accent-ink)" fillOpacity="0.88" />
-    <rect x="40.5" y="17" width="7.5" height="31" rx="3.75" fill="var(--accent-ink)" />
+    <rect x="8" y="8" width="496" height="496" rx="116" fill="#0150a7" />
+    <path d="M372 292 C356 392 252 438 138 432" fill="none" stroke="#e87722" strokeWidth="48" strokeLinecap="round" />
+    <ellipse cx="272" cy="208" rx="118" ry="132" fill="#ffffff" stroke="#e87722" strokeWidth="48" transform="rotate(-6 272 208)" />
+    <circle cx="232" cy="196" r="17" fill="#0150a7" />
+    <circle cx="316" cy="196" r="17" fill="#0150a7" />
+    <path d="M248 248 Q272 268 298 248" fill="none" stroke="#0150a7" strokeWidth="13" strokeLinecap="round" />
+    <circle cx="128" cy="432" r="27" fill="none" stroke="#e87722" strokeWidth="20" />
+    <path d="M104 414 L82 392 M102 438 L74 442" stroke="#e87722" strokeWidth="20" strokeLinecap="round" />
   </svg>
 );

@@ -18,7 +18,7 @@ export default defineConfig(() => {
           name: 'واصل — Wasel',
           short_name: 'واصل',
           description: 'تطبيق واصل لبناء العادات اليومية وتمارين وزن الجسم بدون معدات، مع تتبّع النوم والمزامنة السحابية.',
-          theme_color: '#0b6fa4',
+          theme_color: '#0150a7',
           background_color: '#f5f6f3',
           display: 'standalone',
           orientation: 'portrait',
